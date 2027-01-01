@@ -1,6 +1,6 @@
 /* Keeps a full copy of the app on the device, so it opens without signal. With signal it opens the newest version. */
-const BUILT = 'Dec 31, 2026, 3:07 PM';
-const NAME = 'v2-a818224bde', FILES = ['./', 'icon.png'], LIBS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+const BUILT = 'Jan 1, 2027, 12:18 PM';
+const NAME = 'v2-175cb469e4', FILES = ['./', 'icon.png'], LIBS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const old = (await caches.keys()).filter(k => /^(app|v2)-/.test(k) && k !== NAME);
